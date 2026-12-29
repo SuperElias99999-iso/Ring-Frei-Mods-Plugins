@@ -1,0 +1,11 @@
+{
+  "name": "CrashPhysics",
+  "version": "1.0",
+  "author": "Ring Frei!",
+  "info": "Heftige Unfälle: Abpraller, Dreher, Überschläge, Schaden mit Rauch. Mit R reparieren.",
+  "settings": [
+    { "id": "staerke", "name": "Stärke", "options": { "leicht": "Leicht", "normal": "Normal", "wild": "Wild" }, "default": "normal" },
+    { "id": "ueberschlag", "name": "Überschläge", "default": true },
+    { "id": "schaden", "name": "Schaden", "default": true }
+  ]
+}

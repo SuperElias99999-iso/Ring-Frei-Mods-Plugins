@@ -1,0 +1,13 @@
+{
+  "name": "CrashPhysics",
+  "version": "2.1",
+  "author": "Ring Frei!",
+  "info": "Unfälle im BeamNG-Stil: Knautschzonen, abreißende Teile und Räder, echte Überschläge. R repariert. Mit R reparieren.",
+  "settings": [
+    { "id": "staerke", "name": "Stärke", "options": { "leicht": "Leicht", "normal": "Normal", "wild": "Wild" }, "default": "normal" },
+    { "id": "ueberschlag", "name": "Überschläge", "default": true },
+    { "id": "schaden", "name": "Schaden", "default": true },
+    { "id": "beulen", "name": "Verformung und Teile", "default": true },
+    { "id": "kamera", "name": "Crash-Kamera", "default": true }
+  ]
+}

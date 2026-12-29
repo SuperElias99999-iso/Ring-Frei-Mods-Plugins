@@ -1,0 +1,12 @@
+{
+  "name": "CrashPhysics",
+  "version": "1.1",
+  "author": "Ring Frei!",
+  "info": "Heftige Unfälle: Abpraller, Dreher, Überschläge, Beulen, Schaden. Mit R reparieren.",
+  "settings": [
+    { "id": "staerke", "name": "Stärke", "options": { "leicht": "Leicht", "normal": "Normal", "wild": "Wild" }, "default": "normal" },
+    { "id": "ueberschlag", "name": "Überschläge", "default": true },
+    { "id": "schaden", "name": "Schaden", "default": true },
+    { "id": "beulen", "name": "Beulen und Kratzer", "default": true }
+  ]
+}
