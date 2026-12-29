@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ring Frei! Store – Mods & Plugins</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f6fb;--card:#fff;--ink:#121a2f;--soft:#5d6781;--line:#e3e7f1;--blue:#2f6bff;--red:#ff4757}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.55 Manrope,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+h1,h2,h3,.logo{font-family:Sora,system-ui,sans-serif;line-height:1.2}
+header{position:sticky;top:0;z-index:2;background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;height:66px}
+.logo{font-weight:800;white-space:nowrap}
+input{font:inherit;width:260px;min-width:0;padding:9px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+a{color:var(--blue);text-decoration:none}
+.hero{margin-top:24px;border-radius:24px;overflow:hidden;background:linear-gradient(115deg,#dfe8ff,#fff 55%,#ffe3e6);border:1px solid var(--line)}
+.hero>div{padding:48px 36px}
+.hero h1{font-size:clamp(30px,6vw,52px);font-weight:800;margin-bottom:12px}
+.hero p{color:var(--soft);max-width:46ch}
+.kerb{height:12px;background:repeating-linear-gradient(-45deg,var(--red) 0 18px,#fff 18px 36px)}
+nav{display:flex;gap:8px;margin:28px 0 18px;flex-wrap:wrap}
+button,.btn{font:700 14px Manrope,system-ui,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 18px;border-radius:12px;cursor:pointer}
+button:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible{outline:3px solid #2f6bff66}
+nav button[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;transition:box-shadow .2s}
+.card:hover{box-shadow:0 14px 32px #2f6bff1f}
+.top{display:flex;gap:14px;align-items:center}
+.icon{width:56px;height:56px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:28px;background:#e8eeff}
+h3{font-size:17px}
+small,.desc{color:var(--soft)}
+.desc{flex:1}
+.get{background:var(--blue);border-color:var(--blue);color:#fff}
+.old{font-size:13px}
+.old button{padding:2px 8px;font-size:12px}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:36px 0}
+.help div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.help ol{padding-left:20px;margin-top:8px}
+footer{padding:0 0 32px;color:var(--soft)}
+@media(max-width:520px){.logo span{display:none}input{width:100%}.hero>div{padding:32px 22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">🏁 <span>Ring Frei! Store</span></div>
+  <input id="q" type="search" placeholder="Mods und Plugins suchen" aria-label="Suchen">
+</div></header>
+<main class="wrap">
+  <section class="hero"><div>
+    <h1>Mehr aus Ring Frei! rausholen</h1>
+    <p>Alle Mods und Plugins an einem Ort. Aussuchen, herunterladen, losfahren.</p>
+  </div><div class="kerb" style="padding:0"></div></section>
+  <nav>
+    <button data-f="" aria-pressed="true">Alle</button>
+    <button data-f="Mod" aria-pressed="false">Mods</button>
+    <button data-f="Plugin" aria-pressed="false">Plugins</button>
+  </nav>
+  <div class="grid" id="grid"><p>Wird geladen …</p></div>
+  <section class="help">
+    <div><h2>Plugin installieren</h2><ol>
+      <li>ZIP herunterladen und entpacken.</li>
+      <li>Ordner nach <code>zocken/rennspiel/data/plugins</code> verschieben.</li>
+      <li>Auf der Webseite des Pi den Tab „Plugins“ öffnen, „Neu Einlesen“ klicken und das Plugin anschalten.</li>
+    </ol></div>
+    <div><h2>Mod installieren</h2><ol>
+      <li>Die .js-Datei herunterladen.</li>
+      <li>Auf der Webseite des Pi den Tab „Mods“ öffnen.</li>
+      <li>Datei in das Feld ziehen. Die Mod ist dann direkt aktiv.</li>
+    </ol></div>
+  </section>
+  <footer><a href="https://github.com/SuperElias99999-iso/Ring-Frei---Mods-Plugins">Zum Repo auf GitHub</a></footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const REPO='SuperElias99999-iso/Ring-Frei---Mods-Plugins';
+const RAW=`https://raw.githubusercontent.com/${REPO}/main/`;
+const ICONS={'CrashPhysics':'💥','Custom Ad Positions':'📣','Custom Cups':'🏆','Straßenrennen':'🗺️','Pingu Client':'🐧','Autopilot':'🤖'};
+const grid=document.getElementById('grid'),q=document.getElementById('q');
+let items=[],filter='';
+
+const enc=p=>p.split('/').map(encodeURIComponent).join('/');
+async function get(path){const r=await fetch(RAW+enc(path),{cache:'no-cache'});if(!r.ok)throw Error(path);return r;}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+function save(blob,name){const a=el('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
+
+async function download(v,btn){
+  const label=btn.textContent;btn.disabled=true;btn.textContent='Lädt …';
+  try{
+    if(v.type==='Mod') save(await (await get(v.files[0])).blob(),v.files[0].split('/').pop().replace(/\(\d+\)/,''));
+    else{
+      const zip=new JSZip(),name=v.dir.split('/').pop();
+      for(const f of v.files) zip.file(name+f.slice(v.dir.length),await (await get(f)).arrayBuffer());
+      save(await zip.generateAsync({type:'blob'}),`${name}-${v.version}.zip`);
+    }
+    btn.textContent=label;
+  }catch(e){btn.textContent='Fehlgeschlagen, nochmal?';}
+  btn.disabled=false;
+}
+
+function render(){
+  const s=q.value.toLowerCase();
+  const list=items.filter(i=>(!filter||i.type===filter)&&(i.name+i.info).toLowerCase().includes(s));
+  grid.replaceChildren(...list.map(i=>{
+    const c=el('article','card'),top=el('div','top'),t=el('div');
+    t.append(el('h3','',i.name),el('small','',i.type+(i.version?', Version '+i.version:'')));
+    top.append(el('div','icon',ICONS[i.name]||(i.type==='Mod'?'🧩':'🔌')),t);
+    const b=el('button','get','Herunterladen');b.onclick=()=>download(i,b);
+    c.append(top,el('p','desc',i.info),b);
+    if(i.old.length){
+      const o=el('div','old','Ältere Versionen: ');
+      for(const v of i.old){const x=el('button','',v.version);x.onclick=()=>download(v,x);o.append(x,' ');}
+      c.append(o);
+    }
+    return c;
+  }));
+  if(!list.length) grid.append(el('p','','Nichts gefunden. Versuch einen anderen Suchbegriff.'));
+}
+
+async function load(){
+  const r=await fetch(`https://api.github.com/repos/${REPO}/git/trees/main?recursive=1`);
+  if(!r.ok) throw Error(r.status);
+  const files=(await r.json()).tree.filter(f=>f.type==='blob').map(f=>f.path);
+  const dirs=files.filter(f=>f.startsWith('plugins/')&&f.endsWith('/plugin.json')).map(f=>f.slice(0,-12));
+  const plugins=await Promise.all(dirs.map(async dir=>{
+    const meta=await (await get(dir+'/plugin.json')).json();
+    const nested=dirs.filter(d=>d.startsWith(dir+'/'));
+    return {...meta,type:'Plugin',dir,files:files.filter(f=>f.startsWith(dir+'/')&&!nested.some(d=>f.startsWith(d+'/')))};
+  }));
+  const mods=await Promise.all(files.filter(f=>/^mods\/.+\.js$/i.test(f)).map(async f=>{
+    const line=(await (await get(f)).text()).split('\n')[0];
+    const m=line.match(/^\/\/\s*(.+?):\s*(.+)$/);
+    const name=m?m[1].replace(/^Ringfrei Mod$/,'Autopilot'):f.split('/').pop().replace('.js','');
+    const info=m?m[2]:'Mod für Ring Frei!';
+    return {type:'Mod',name,info,files:[f]};
+  }));
+  const groups={};
+  plugins.sort((a,b)=>String(b.version).localeCompare(String(a.version),undefined,{numeric:true}))
+    .forEach(p=>groups[p.name]?groups[p.name].old.push(p):groups[p.name]={...p,old:[]});
+  items=[...mods.map(m=>({...m,old:[]})),...Object.values(groups)];
+  render();
+}
+
+q.oninput=render;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  filter=b.dataset.f;
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  render();
+});
+load().catch(()=>grid.replaceChildren(el('p','','Die Liste konnte nicht geladen werden. GitHub erlaubt nur begrenzt viele Aufrufe pro Stunde, probier es später nochmal.')));
+</script>
+</body>
+</html>
